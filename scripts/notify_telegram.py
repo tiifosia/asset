@@ -93,8 +93,9 @@ def build_message() -> tuple[str, bool]:
             hero_lines.append(f"<b>₩{int(round(total_krw)):,}</b>  <i>(${float(total_usd):,.2f})</i>")
 
         if daily_krw is not None and daily_pct is not None:
-            trend_emoji = "📈" if float(daily_krw) >= 0 else "📉"
-            hero_lines.append(f"{trend_emoji} 전일 대비  <code>{fmt_krw_signed(daily_krw)} ({float(daily_pct):+.2f}%)</code>")
+            daily_val = float(daily_krw)
+            color_badge = "🔴" if daily_val > 0 else ("🔵" if daily_val < 0 else "⚪")
+            hero_lines.append(f"{color_badge} 전일 대비  <code>{fmt_krw_signed(daily_krw)} ({float(daily_pct):+.2f}%)</code>")
         if curr_dd is not None:
             hero_lines.append(f"🏔 고점 대비  <code>{float(curr_dd):.2f}%</code>")
         sections.append("\n".join(hero_lines))
