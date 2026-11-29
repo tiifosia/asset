@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import sys
@@ -14,8 +15,8 @@ from typing import Any
 PORTFOLIO_PATH = Path("public/data/portfolio.json")
 KST = timezone(timedelta(hours=9))
 PROVIDER_LABELS = {
-    "gateio": "Gate.io",
     "toss": "토스증권",
+    "gateio": "Gate.io",
     "kis": "한투 ISA",
 }
 
@@ -34,7 +35,7 @@ def format_kst_timestamp(raw_ts: str | None) -> str:
     for fmt in ("%Y-%m-%d %H:%M:%S UTC", "%Y-%m-%d %H:%M UTC"):
         try:
             dt = datetime.strptime(cleaned, fmt).replace(tzinfo=timezone.utc).astimezone(KST)
-            return dt.strftime("%Y-%m-%d %H:%M KST")
+            return dt.strftime("%Y.%m.%d %H:%M KST")
         except ValueError:
             pass
     return cleaned
@@ -70,58 +71,75 @@ def build_message() -> tuple[str, bool]:
     ]
 
     has_error = bool(failed_steps or failed_providers or not portfolio)
-    header = "[MY ASSET 업데이트 오류]" if has_error else "[MY ASSET 업데이트 완료]"
+    title = "🚨 <b>MY ASSET 업데이트 오류</b>" if has_error else "📊 <b>MY ASSET 일일 브리핑</b>"
     if is_test:
-        header += " (테스트)"
+        title += "  <i>(테스트)</i>"
 
-    lines = [header]
+    sections: list[str] = [title]
+
     if portfolio:
         summary = portfolio.get("summary") or {}
-        lines.append(f"- 기준 시각: {format_kst_timestamp(portfolio.get('updated_at'))}")
+        ts_str = html.escape(format_kst_timestamp(portfolio.get("updated_at")))
+        sections.append(f"🕒 <i>{ts_str} 기준</i>")
 
         total_krw = summary.get("total_krw")
         total_usd = summary.get("total_usd")
-        if total_krw is not None and total_usd is not None:
-            lines.append(f"- 총자산: ₩{int(round(total_krw)):,} (${float(total_usd):,.2f})")
-
         daily_krw = summary.get("daily_change_krw")
         daily_pct = summary.get("daily_change_pct")
         curr_dd = summary.get("current_drawdown")
-        change_parts: list[str] = []
-        if daily_krw is not None and daily_pct is not None:
-            change_parts.append(f"전일 대비 {fmt_krw_signed(daily_krw)} ({float(daily_pct):+.2f}%)")
-        if curr_dd is not None:
-            change_parts.append(f"고점 대비 {float(curr_dd):.2f}%")
-        if change_parts:
-            lines.append("- " + " · ".join(change_parts))
 
-        for key in ("gateio", "toss", "kis"):
+        hero_lines = ["", "💰 <b>총자산</b>"]
+        if total_krw is not None and total_usd is not None:
+            hero_lines.append(f"<b>₩{int(round(total_krw)):,}</b>  <i>(${float(total_usd):,.2f})</i>")
+
+        if daily_krw is not None and daily_pct is not None:
+            trend_emoji = "📈" if float(daily_krw) >= 0 else "📉"
+            hero_lines.append(f"{trend_emoji} 전일 대비  <code>{fmt_krw_signed(daily_krw)} ({float(daily_pct):+.2f}%)</code>")
+        if curr_dd is not None:
+            hero_lines.append(f"🏔 고점 대비  <code>{float(curr_dd):.2f}%</code>")
+        sections.append("\n".join(hero_lines))
+
+        acct_rows: list[tuple[int, str, float]] = []
+        for key, label in PROVIDER_LABELS.items():
             acct = summary.get(key) or {}
             krw = acct.get("total_krw")
             usd = acct.get("total_usd")
             if krw is not None and usd is not None:
-                lines.append(f"  · {PROVIDER_LABELS[key]}: ₩{int(round(krw)):,} (${float(usd):,.2f})")
+                acct_rows.append((int(round(krw)), label, float(usd)))
 
-    if failed_steps:
-        lines.append(f"- 실패 단계: {', '.join(failed_steps)}")
-    if failed_providers:
-        lines.append(f"- 연동 오류 계좌: {', '.join(failed_providers)}")
-    if not portfolio:
-        lines.append("- 안내: public/data/portfolio.json 파일을 찾지 못했습니다.")
+        if acct_rows:
+            acct_rows.sort(key=lambda item: item[0], reverse=True)
+            acct_lines = ["<b>계좌별 현황</b>"]
+            for krw, label, usd in acct_rows:
+                acct_lines.append(f"• {html.escape(label)}   <code>₩{krw:,}</code>  <i>(${usd:,.2f})</i>")
+            sections.append("<blockquote>" + "\n".join(acct_lines) + "</blockquote>")
 
-    lines.append("https://tiifosia.github.io/asset/")
+    if has_error:
+        err_lines = ["⚠️ <b>확인 필요</b>"]
+        if failed_steps:
+            err_lines.append(f"• 실패 단계: {html.escape(', '.join(failed_steps))}")
+        if failed_providers:
+            err_lines.append(f"• 연동 오류: {html.escape(', '.join(failed_providers))}")
+        if not portfolio:
+            err_lines.append("• portfolio.json 파일을 찾지 못했습니다.")
+        sections.append("<blockquote>" + "\n".join(err_lines) + "</blockquote>")
+
+    footer_links = ['🔗 <a href="https://tiifosia.github.io/asset/">대시보드 열기 →</a>']
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
     if repo and run_id and has_error:
-        lines.append(f"실행 로그: https://github.com/{repo}/actions/runs/{run_id}")
+        run_url = html.escape(f"https://github.com/{repo}/actions/runs/{run_id}", quote=True)
+        footer_links.append(f'<a href="{run_url}">실행 로그</a>')
+    sections.append(" · ".join(footer_links))
 
-    return "\n".join(lines), has_error
+    return "\n".join(sections), has_error
 
 
 def send_message(token: str, chat_id: str, text: str) -> None:
     payload = json.dumps({
         "chat_id": chat_id,
         "text": text,
+        "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }).encode("utf-8")
     req = urllib.request.Request(
