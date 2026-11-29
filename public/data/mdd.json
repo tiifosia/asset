@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 01:57:41 UTC",
+  "updated_at": "2026-11-29 21:06:28 UTC",
   "benchmarks": [
     {
       "id": "SP500",
@@ -44,11 +44,11 @@
       "name": "Bitcoin",
       "name_ko": "비트코인",
       "history_file": "BTC.json",
-      "current_price": 59160.68,
+      "current_price": 59847.06,
       "ath_price": 124752.53,
       "ath_date": "2025-10-06",
-      "current_drawdown": -52.58,
-      "current_dd_abs": 52.58,
+      "current_drawdown": -52.03,
+      "current_dd_abs": 52.03,
       "max_drawdown": -83.4,
       "max_dd_abs": 83.4,
       "mdd_peak_date": "2017-12-16",
