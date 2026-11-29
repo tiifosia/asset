@@ -198,6 +198,19 @@ jobs:
           sleep 2
           gh workflow run pages-deploy.yml --ref main
 
+      - name: Send Telegram notification
+        if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true'))
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FETCH_MDD_OUTCOME: ${{ steps.fetch_mdd.outcome }}
+          FETCH_MACRO_OUTCOME: ${{ steps.fetch_macro.outcome }}
+          FETCH_PORTFOLIO_OUTCOME: ${{ steps.fetch_portfolio.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_data.outcome }}
+          PUSHED: ${{ steps.commit_data.outputs.pushed }}
+        run: python scripts/notify_telegram.py
+
       - name: Fail if any data fetch step failed
         if: |
           (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')) &&
