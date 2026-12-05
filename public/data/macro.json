@@ -1,20 +1,16 @@
 {
-  "updated_at": "2026-12-04 21:06:41 UTC",
+  "updated_at": "2026-12-05 21:06:31 UTC",
   "sentiment": {
     "cnn": {
-      "score": 39.6,
+      "score": 39.9,
       "rating": "fear",
       "rating_ko": "공포",
-      "previous_close": 47.1,
+      "previous_close": 47.2,
       "prev_1w": 29.5,
-      "prev_1m": 34.2,
+      "prev_1m": 34.3,
       "prev_1y": 36.0,
-      "timestamp": "2026-12-04T20:59:59+00:00",
+      "timestamp": "2026-12-04T23:59:54+00:00",
       "history": [
-        [
-          "2025-12-04",
-          36.0
-        ],
         [
           "2025-12-05",
           38.1
@@ -901,27 +897,27 @@
         ],
         [
           "2026-10-26",
-          29.8
+          21.0
         ],
         [
           "2026-10-27",
-          32.9
+          31.2
         ],
         [
           "2026-10-28",
-          34.4
+          34.1
         ],
         [
           "2026-10-29",
-          30.8
+          30.3
         ],
         [
           "2026-10-30",
-          26.3
+          27.7
         ],
         [
           "2026-11-02",
-          19.4
+          19.5
         ],
         [
           "2026-11-03",
@@ -929,7 +925,7 @@
         ],
         [
           "2026-11-04",
-          34.2
+          34.3
         ],
         [
           "2026-11-05",
@@ -941,19 +937,19 @@
         ],
         [
           "2026-11-09",
-          31.5
+          31.6
         ],
         [
           "2026-11-10",
-          37.4
+          37.5
         ],
         [
           "2026-11-11",
-          35.9
+          36.0
         ],
         [
           "2026-11-12",
-          40.3
+          40.5
         ],
         [
           "2026-11-13",
@@ -969,11 +965,11 @@
         ],
         [
           "2026-11-18",
-          29.9
+          30.0
         ],
         [
           "2026-11-19",
-          15.9
+          16.0
         ],
         [
           "2026-11-20",
@@ -1001,11 +997,11 @@
         ],
         [
           "2026-11-30",
-          30.0
+          30.1
         ],
         [
           "2026-12-01",
-          32.5
+          32.4
         ],
         [
           "2026-12-02",
@@ -1013,11 +1009,11 @@
         ],
         [
           "2026-12-03",
-          41.9
+          42.0
         ],
         [
           "2026-12-04",
-          39.6
+          39.9
         ]
       ],
       "sub_indicators": [
@@ -1028,7 +1024,7 @@
           "score": 8.8,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
-          "value": 7297.29
+          "value": 7297.07
         },
         {
           "id": "stock_price_strength",
@@ -1037,22 +1033,22 @@
           "score": 32.2,
           "rating": "fear",
           "rating_ko": "공포",
-          "value": -6.58
+          "value": -6.59
         },
         {
           "id": "stock_price_breadth",
           "name_ko": "상승 · 하락 거래량 폭",
           "description": "McClellan 거래량 합산 강세 지표",
-          "score": 57.6,
+          "score": 58.0,
           "rating": "greed",
           "rating_ko": "탐욕",
-          "value": 598.79
+          "value": 602.35
         },
         {
           "id": "put_call_options",
           "name_ko": "풋 / 콜 옵션 비율",
           "description": "5일 평균 풋·콜 옵션 거래 비율",
-          "score": 49.6,
+          "score": 50.4,
           "rating": "neutral",
           "rating_ko": "중립",
           "value": 0.77
@@ -1064,13 +1060,13 @@
           "score": 50.0,
           "rating": "neutral",
           "rating_ko": "중립",
-          "value": 21.75
+          "value": 21.67
         },
         {
           "id": "junk_bond_demand",
           "name_ko": "정크본드 스프레드",
           "description": "투자적격 대비 하이일드 채권 금리차",
-          "score": 24.2,
+          "score": 24.4,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
           "value": 1.26
@@ -1087,14 +1083,10 @@
       ]
     },
     "crypto": {
-      "score": 6,
+      "score": 9,
       "rating": "extreme fear",
       "rating_ko": "극단적 공포",
       "history": [
-        [
-          "2026-11-05",
-          50
-        ],
         [
           "2026-11-06",
           28
@@ -1210,6 +1202,10 @@
         [
           "2026-12-04",
           6
+        ],
+        [
+          "2026-12-05",
+          9
         ]
       ]
     }
@@ -1221,25 +1217,25 @@
         "name": "S&P 500",
         "ticker": "SPX",
         "etf_ref": "SPY",
-        "pe": 23.82,
+        "pe": 22.23,
         "forward_pe": 18.01,
-        "etf_pe": 22.46,
+        "etf_pe": 22.4,
         "etf_forward_pe": 18.01,
-        "pe_52w_ago": 25.25,
+        "pe_52w_ago": 25.49,
         "shiller_cape": null,
         "pbr": null,
         "div_yield": 1.04,
-        "earnings_yield": 4.2,
+        "earnings_yield": 4.5,
         "forward_earnings_yield": 5.55,
         "erp_forward": 0.47,
-        "erp_trailing": -0.88,
+        "erp_trailing": -0.58,
         "world_pe": {
-          "current_pe": 23.82,
+          "current_pe": 22.23,
           "mean_1y": 26.29,
-          "z_1y": -1.85,
-          "band_1y": "Undervalued",
+          "z_1y": -3.04,
+          "band_1y": "Cheap",
           "mean_5y": 23.76,
-          "z_5y": 0.02,
+          "z_5y": -0.47,
           "band_5y": "Fair",
           "history": [
             [
@@ -3016,7 +3012,7 @@
             ],
             [
               "2026-12-01",
-              23.82
+              22.23
             ]
           ]
         },
@@ -3120,19 +3116,24 @@
             "2026-12-04",
             23.82,
             18.01
+          ],
+          [
+            "2026-12-05",
+            22.23,
+            18.01
           ]
         ],
         "technicals": {
-          "close": 7298.95,
-          "change": -1.45,
-          "rsi": 44.8,
-          "sma50": 7561.02,
-          "sma200": 7367.27,
-          "dist_sma50": -3.47,
-          "dist_sma200": -0.93,
-          "perf_1m": -4.41,
-          "perf_ytd": 6.12,
-          "perf_1y": 6.3
+          "close": 7297.07,
+          "change": -1.47,
+          "rsi": 44.7,
+          "sma50": 7560.99,
+          "sma200": 7367.26,
+          "dist_sma50": -3.49,
+          "dist_sma200": -0.95,
+          "perf_1m": -4.44,
+          "perf_ytd": 6.09,
+          "perf_1y": 6.27
         }
       },
       {
@@ -3141,13 +3142,13 @@
         "ticker": "NDX",
         "etf_ref": "QQQ",
         "pe": 24.74,
-        "forward_pe": 19.3,
-        "etf_pe": 25.89,
-        "etf_forward_pe": 19.3,
-        "pe_52w_ago": 33.37,
+        "forward_pe": 18.67,
+        "etf_pe": 25.19,
+        "etf_forward_pe": 18.67,
+        "pe_52w_ago": 34.17,
         "div_yield": 0.47,
-        "forward_earnings_yield": 5.18,
-        "erp_forward": 0.1,
+        "forward_earnings_yield": 5.36,
+        "erp_forward": 0.28,
         "world_pe": {
           "current_pe": 24.74,
           "mean_1y": 31.55,
@@ -5019,30 +5020,35 @@
             "2026-12-04",
             24.74,
             19.3
+          ],
+          [
+            "2026-12-05",
+            24.74,
+            18.67
           ]
         ],
         "technicals": {
-          "close": 26914.19,
-          "change": -2.52,
-          "rsi": 45.3,
-          "sma50": 28703.35,
-          "sma200": 28161.94,
-          "dist_sma50": -6.23,
-          "dist_sma200": -4.43,
-          "perf_1m": -5.05,
-          "perf_ytd": 5.45,
-          "perf_1y": 4.9
+          "close": 26895.39,
+          "change": -2.59,
+          "rsi": 45.2,
+          "sma50": 28702.9,
+          "sma200": 28161.83,
+          "dist_sma50": -6.3,
+          "dist_sma200": -4.5,
+          "perf_1m": -5.12,
+          "perf_ytd": 5.37,
+          "perf_1y": 4.82
         }
       }
     ]
   },
   "macro": {
     "vix": {
-      "value": 21.72,
-      "change": 17.66,
+      "value": 21.67,
+      "change": 17.39,
       "sma50": 19.69,
       "sma200": 18.84,
-      "rsi": 49.7
+      "rsi": 49.6
     },
     "us10y": {
       "value": 5.08,
@@ -5065,10 +5071,10 @@
       "date": "2026-12-03"
     },
     "dxy": {
-      "value": 104.92,
-      "change": -0.12,
-      "dist_sma200": 4.49,
-      "perf_ytd": 6.81
+      "value": 104.94,
+      "change": -0.1,
+      "dist_sma200": 4.51,
+      "perf_ytd": 6.83
     }
   }
 }
