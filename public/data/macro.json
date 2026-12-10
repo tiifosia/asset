@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-10 15:28:31 UTC",
+  "updated_at": "2026-12-10 21:06:55 UTC",
   "sentiment": {
     "cnn": {
-      "score": 27.4,
-      "rating": "fear",
-      "rating_ko": "공포",
+      "score": 24.7,
+      "rating": "extreme fear",
+      "rating_ko": "극단적 공포",
       "previous_close": 28.8,
       "prev_1w": 41.9,
       "prev_1m": 37.4,
       "prev_1y": 36.4,
-      "timestamp": "2026-12-10T15:26:26+00:00",
+      "timestamp": "2026-12-10T20:59:59+00:00",
       "history": [
         [
           "2025-12-10",
@@ -1017,7 +1017,7 @@
         ],
         [
           "2026-12-10",
-          27.4
+          24.7
         ]
       ],
       "sub_indicators": [
@@ -1025,37 +1025,37 @@
           "id": "market_momentum_sp500",
           "name_ko": "S&P 500 모멘텀",
           "description": "125일 이동평균 대비 주가 위치",
-          "score": 4.0,
+          "score": 1.6,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
-          "value": 7178.7
+          "value": 7059.2
         },
         {
           "id": "stock_price_strength",
           "name_ko": "52주 신고 · 신저 비율",
           "description": "NYSE 52주 신고가 vs 신저가 비중",
-          "score": 32.8,
+          "score": 31.0,
           "rating": "fear",
           "rating_ko": "공포",
-          "value": -6.91
+          "value": -7.17
         },
         {
           "id": "stock_price_breadth",
           "name_ko": "상승 · 하락 거래량 폭",
           "description": "McClellan 거래량 합산 강세 지표",
-          "score": 58.0,
+          "score": 57.6,
           "rating": "greed",
           "rating_ko": "탐욕",
-          "value": 593.61
+          "value": 589.88
         },
         {
           "id": "put_call_options",
           "name_ko": "풋 / 콜 옵션 비율",
           "description": "5일 평균 풋·콜 옵션 거래 비율",
-          "score": 24.8,
+          "score": 19.0,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
-          "value": 0.84
+          "value": 0.86
         },
         {
           "id": "market_volatility_vix",
@@ -1064,25 +1064,25 @@
           "score": 50.0,
           "rating": "neutral",
           "rating_ko": "중립",
-          "value": 21.93
+          "value": 25.63
         },
         {
           "id": "junk_bond_demand",
           "name_ko": "정크본드 스프레드",
           "description": "투자적격 대비 하이일드 채권 금리차",
-          "score": 11.8,
+          "score": 9.2,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
-          "value": 1.29
+          "value": 1.31
         },
         {
           "id": "safe_haven_demand",
           "name_ko": "안전자산 선호도",
           "description": "최근 20일 주식 vs 국채 초과 수익률",
-          "score": 10.2,
+          "score": 4.6,
           "rating": "extreme fear",
           "rating_ko": "극단적 공포",
-          "value": -6.89
+          "value": -8.56
         }
       ]
     },
@@ -1221,25 +1221,25 @@
         "name": "S&P 500",
         "ticker": "SPX",
         "etf_ref": "SPY",
-        "pe": 22.02,
-        "forward_pe": 18.0,
-        "etf_pe": 22.29,
-        "etf_forward_pe": 18.0,
+        "pe": 21.48,
+        "forward_pe": 17.54,
+        "etf_pe": 21.8,
+        "etf_forward_pe": 17.54,
         "pe_52w_ago": 25.49,
         "shiller_cape": null,
         "pbr": null,
-        "div_yield": 1.06,
-        "earnings_yield": 4.54,
-        "forward_earnings_yield": 5.56,
-        "erp_forward": 0.64,
-        "erp_trailing": -0.38,
+        "div_yield": 1.08,
+        "earnings_yield": 4.66,
+        "forward_earnings_yield": 5.7,
+        "erp_forward": 0.77,
+        "erp_trailing": -0.27,
         "world_pe": {
-          "current_pe": 22.02,
+          "current_pe": 21.48,
           "mean_1y": 26.29,
-          "z_1y": -3.2,
+          "z_1y": -3.61,
           "band_1y": "Cheap",
           "mean_5y": 23.76,
-          "z_5y": -0.54,
+          "z_5y": -0.7,
           "band_5y": "Fair",
           "history": [
             [
@@ -3016,7 +3016,7 @@
             ],
             [
               "2026-12-01",
-              22.02
+              21.48
             ]
           ]
         },
@@ -3148,21 +3148,21 @@
           ],
           [
             "2026-12-10",
-            22.02,
-            18.0
+            21.48,
+            17.54
           ]
         ],
         "technicals": {
-          "close": 7181.23,
-          "change": -1.06,
-          "rsi": 40.3,
-          "sma50": 7524.38,
-          "sma200": 7373.94,
-          "dist_sma50": -4.56,
-          "dist_sma200": -2.61,
-          "perf_1m": -4.42,
-          "perf_ytd": 4.41,
-          "perf_1y": 5.09
+          "close": 7054.11,
+          "change": -2.81,
+          "rsi": 35.8,
+          "sma50": 7521.83,
+          "sma200": 7373.3,
+          "dist_sma50": -6.22,
+          "dist_sma200": -4.33,
+          "perf_1m": -6.11,
+          "perf_ytd": 2.56,
+          "perf_1y": 3.23
         }
       },
       {
@@ -3170,22 +3170,22 @@
         "name": "NASDAQ 100",
         "ticker": "NDX",
         "etf_ref": "QQQ",
-        "pe": 24.74,
-        "forward_pe": 19.03,
-        "etf_pe": 25.31,
-        "etf_forward_pe": 19.03,
+        "pe": 23.91,
+        "forward_pe": 18.54,
+        "etf_pe": 24.62,
+        "etf_forward_pe": 18.54,
         "pe_52w_ago": 34.17,
-        "div_yield": 0.48,
-        "forward_earnings_yield": 5.25,
-        "erp_forward": 0.33,
+        "div_yield": 0.49,
+        "forward_earnings_yield": 5.39,
+        "erp_forward": 0.46,
         "world_pe": {
-          "current_pe": 24.74,
+          "current_pe": 23.91,
           "mean_1y": 31.55,
-          "z_1y": -3.83,
+          "z_1y": -4.29,
           "band_1y": "Cheap",
           "mean_5y": 30.4,
-          "z_5y": -1.88,
-          "band_5y": "Undervalued",
+          "z_5y": -2.15,
+          "band_5y": "Cheap",
           "history": [
             [
               "1990-05-01",
@@ -4945,7 +4945,7 @@
             ],
             [
               "2026-12-01",
-              24.74
+              23.91
             ]
           ]
         },
@@ -5077,58 +5077,58 @@
           ],
           [
             "2026-12-10",
-            24.74,
-            19.03
+            23.91,
+            18.54
           ]
         ],
         "technicals": {
-          "close": 26725.36,
-          "change": -0.47,
-          "rsi": 44.8,
-          "sma50": 28404.71,
-          "sma200": 28195.31,
-          "dist_sma50": -5.91,
-          "dist_sma200": -5.21,
-          "perf_1m": -3.34,
-          "perf_ytd": 4.71,
-          "perf_1y": 4.27
+          "close": 26087.53,
+          "change": -2.85,
+          "rsi": 40.6,
+          "sma50": 28391.95,
+          "sma200": 28192.12,
+          "dist_sma50": -8.12,
+          "dist_sma200": -7.47,
+          "perf_1m": -5.65,
+          "perf_ytd": 2.21,
+          "perf_1y": 1.78
         }
       }
     ]
   },
   "macro": {
     "vix": {
-      "value": 21.4,
-      "change": 3.23,
-      "sma50": 20.17,
-      "sma200": 18.89,
-      "rsi": 49.2
+      "value": 25.74,
+      "change": 24.17,
+      "sma50": 20.25,
+      "sma200": 18.91,
+      "rsi": 55.5
     },
     "us10y": {
-      "value": 4.92,
-      "delta": -0.09,
-      "date": "2026-12-09"
+      "value": 4.93,
+      "delta": 0.01,
+      "date": "2026-12-10"
     },
     "us2y": {
       "value": 4.78,
-      "delta": -0.05,
-      "date": "2026-12-09"
+      "delta": 0.0,
+      "date": "2026-12-10"
     },
     "spread_10y2y": {
-      "value": 0.14,
-      "delta": -0.04,
-      "date": "2026-12-09"
+      "value": 0.15,
+      "delta": 0.01,
+      "date": "2026-12-10"
     },
     "hy_spread": {
-      "value": 3.6,
-      "delta": -0.03,
-      "date": "2026-12-08"
+      "value": 3.65,
+      "delta": 0.05,
+      "date": "2026-12-09"
     },
     "dxy": {
-      "value": 105.36,
-      "change": 0.74,
-      "dist_sma200": 4.8,
-      "perf_ytd": 7.25
+      "value": 105.75,
+      "change": 1.12,
+      "dist_sma200": 5.18,
+      "perf_ytd": 7.66
     }
   }
 }
