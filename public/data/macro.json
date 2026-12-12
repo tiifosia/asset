@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 15:07:08 UTC",
+  "updated_at": "2026-12-12 21:06:33 UTC",
   "sentiment": {
     "cnn": {
       "score": 24.5,
@@ -3177,13 +3177,13 @@
         "ticker": "NDX",
         "etf_ref": "QQQ",
         "pe": 24.22,
-        "forward_pe": 18.36,
-        "etf_pe": 24.56,
-        "etf_forward_pe": 18.36,
+        "forward_pe": 18.45,
+        "etf_pe": 24.62,
+        "etf_forward_pe": 18.45,
         "pe_52w_ago": 33.01,
         "div_yield": 0.48,
-        "forward_earnings_yield": 5.45,
-        "erp_forward": 0.57,
+        "forward_earnings_yield": 5.42,
+        "erp_forward": 0.54,
         "world_pe": {
           "current_pe": 24.22,
           "mean_1y": 31.55,
@@ -5094,7 +5094,7 @@
           [
             "2026-12-12",
             24.22,
-            18.36
+            18.45
           ]
         ],
         "technicals": {
