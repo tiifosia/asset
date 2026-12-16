@@ -161,10 +161,17 @@ def main() -> int:
         print("Telegram notification skipped (TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set).")
         return 0
 
+    is_test = env_flag("IS_TEST", default=False)
+    if env_flag("TELEGRAM_ALREADY_SENT", default=False) and not is_test:
+        print("Telegram notification skipped (already sent today in KST).")
+        return 0
+
     text, has_error = build_message()
     try:
         send_message(token, chat_id, text)
         print(f"Sent Telegram notification (has_error={has_error}).")
+        if not is_test:
+            Path(".telegram_sent_marker").write_text("sent\n", encoding="utf-8")
     except Exception as exc:
         print(f"Warning: Telegram send failed ({exc}).", file=sys.stderr)
     return 0

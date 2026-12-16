@@ -10,6 +10,12 @@ on:
     - cron: "44 18 * * *" # 03:44 KST
     - cron: "56 18 * * *" # 03:56 KST
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force data sync and Telegram notification even if already synced today (KST)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,23 +35,40 @@ jobs:
 
       - name: Check if today's KST snapshot already synced
         id: freshness
-        if: github.event_name == 'schedule'
+        env:
+          FORCE: ${{ inputs.force || 'false' }}
         run: |
           if ! command -v python3 >/dev/null 2>&1; then
             echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "kst_date=$(TZ=Asia/Seoul date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
+          import os
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
           KST = timezone(timedelta(hours=9))
           now_kst = datetime.now(KST)
+          today_str = now_kst.strftime("%Y-%m-%d")
+          print(f"kst_date={today_str}")
+
+          if os.environ.get("FORCE") == "true":
+              print("::notice::Freshness check bypassed (force=true).")
+              print("skip=false")
+              raise SystemExit(0)
+
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+          # Prevent delayed yesterday crons from firing prematurely between 00:00 and 02:59 KST
+          if event_name == "schedule" and now_kst.hour < 3:
+              print(f"::notice::Freshness check -> skip=true (delayed schedule run at {now_kst.strftime('%H:%M')} KST before 03:00 KST)")
+              print("skip=true")
+              raise SystemExit(0)
+
           cutoff_kst = now_kst.replace(hour=2, minute=30, second=0, microsecond=0)
           if now_kst < cutoff_kst:
               cutoff_kst -= timedelta(days=1)
-          today_str = now_kst.strftime("%Y-%m-%d")
 
           def parse_utc_to_kst(ts: str):
               for fmt in ("%Y-%m-%d %H:%M:%S UTC", "%Y-%m-%d %H:%M UTC"):
@@ -97,20 +120,28 @@ jobs:
           print(f"skip={'true' if fresh else 'false'}")
           PY
 
+      - name: Check if Telegram already sent today (KST)
+        id: tg_cache
+        if: steps.freshness.outputs.skip != 'true' && inputs.force != true
+        uses: actions/cache/restore@v4
+        with:
+          path: .telegram_sent_marker
+          key: asset-telegram-sent-${{ steps.freshness.outputs.kst_date }}
+
       - name: Set up Python
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Install dependencies
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Fetch daily market cap and MDD data
         id: fetch_mdd
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         continue-on-error: true
         run: |
           for attempt in 1 2 3; do
@@ -124,7 +155,7 @@ jobs:
 
       - name: Fetch daily index valuation & macro sentiment data
         id: fetch_macro
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         continue-on-error: true
         run: |
           for attempt in 1 2 3; do
@@ -138,7 +169,7 @@ jobs:
 
       - name: Fetch daily personal portfolio data
         id: fetch_portfolio
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         continue-on-error: true
         env:
           GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
@@ -161,7 +192,7 @@ jobs:
 
       - name: Commit updated data
         id: commit_data
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -189,21 +220,36 @@ jobs:
           gh workflow run pages-deploy.yml --ref main
 
       - name: Send Telegram notification
-        if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true'))
+        id: send_tg
+        if: always() && steps.freshness.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ALREADY_SENT: ${{ (inputs.force != true && steps.tg_cache.outputs.cache-hit == 'true') && 'true' || 'false' }}
           FETCH_MDD_OUTCOME: ${{ steps.fetch_mdd.outcome }}
           FETCH_MACRO_OUTCOME: ${{ steps.fetch_macro.outcome }}
           FETCH_PORTFOLIO_OUTCOME: ${{ steps.fetch_portfolio.outcome }}
           COMMIT_OUTCOME: ${{ steps.commit_data.outcome }}
           PUSHED: ${{ steps.commit_data.outputs.pushed }}
-        run: python scripts/notify_telegram.py
+        run: |
+          python scripts/notify_telegram.py
+          if [ -f .telegram_sent_marker ]; then
+            echo "sent=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sent=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save daily Telegram-sent lock (KST)
+        if: always() && steps.send_tg.outputs.sent == 'true' && steps.tg_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .telegram_sent_marker
+          key: asset-telegram-sent-${{ steps.freshness.outputs.kst_date }}
 
       - name: Fail if any data fetch step failed
         if: |
-          (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.freshness.outputs.skip != 'true')) &&
+          steps.freshness.outputs.skip != 'true' &&
           (steps.fetch_mdd.outcome == 'failure' || steps.fetch_macro.outcome == 'failure' || steps.fetch_portfolio.outcome == 'failure')
         run: |
           echo "One or more fetch steps failed: mdd=${{ steps.fetch_mdd.outcome }}, macro=${{ steps.fetch_macro.outcome }}, portfolio=${{ steps.fetch_portfolio.outcome }}"
