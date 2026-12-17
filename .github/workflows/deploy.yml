@@ -2,13 +2,13 @@ name: Update MDD Data & Deploy to GitHub Pages
 
 on:
   schedule:
-    # Single-time POSIX cron entries (no comma lists) from 03:07 to 03:56 KST
+    # Single-time POSIX cron entries (no comma lists) from 06:07 to 06:56 KST
     # Keeps >=12m spacing, avoids :00/:15/:30/:45 spikes, and exits in ~5s once synced.
-    - cron: "7 18 * * *"  # 03:07 KST
-    - cron: "19 18 * * *" # 03:19 KST
-    - cron: "32 18 * * *" # 03:32 KST
-    - cron: "44 18 * * *" # 03:44 KST
-    - cron: "56 18 * * *" # 03:56 KST
+    - cron: "7 21 * * *"  # 06:07 KST
+    - cron: "19 21 * * *" # 06:19 KST
+    - cron: "32 21 * * *" # 06:32 KST
+    - cron: "44 21 * * *" # 06:44 KST
+    - cron: "56 21 * * *" # 06:56 KST
   workflow_dispatch:
     inputs:
       force:
@@ -66,13 +66,13 @@ jobs:
               raise SystemExit(0)
 
           event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-          # Prevent delayed yesterday crons from firing prematurely between 00:00 and 02:59 KST
-          if event_name == "schedule" and now_kst.hour < 3:
-              print(f"::notice::Freshness check -> skip=true (delayed schedule run at {now_kst.strftime('%H:%M')} KST before 03:00 KST)")
+          # Prevent delayed yesterday crons from firing prematurely between 00:00 and 05:59 KST
+          if event_name == "schedule" and now_kst.hour < 6:
+              print(f"::notice::Freshness check -> skip=true (delayed schedule run at {now_kst.strftime('%H:%M')} KST before 06:00 KST)")
               set_output("skip", "true")
               raise SystemExit(0)
 
-          cutoff_kst = now_kst.replace(hour=2, minute=30, second=0, microsecond=0)
+          cutoff_kst = now_kst.replace(hour=5, minute=30, second=0, microsecond=0)
           if now_kst < cutoff_kst:
               cutoff_kst -= timedelta(days=1)
 
