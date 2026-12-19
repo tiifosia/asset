@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:43:47 UTC",
+  "updated_at": "2026-12-19 21:43:48 UTC",
   "sentiment": {
     "cnn": {
       "score": 40.4,
@@ -9,12 +9,8 @@
       "prev_1w": 27.8,
       "prev_1m": 29.9,
       "prev_1y": 42.4,
-      "timestamp": "2026-12-18T21:26:35+00:00",
+      "timestamp": "2026-12-18T23:59:51+00:00",
       "history": [
-        [
-          "2025-12-18",
-          42.4
-        ],
         [
           "2025-12-19",
           44.2
@@ -1087,14 +1083,10 @@
       ]
     },
     "crypto": {
-      "score": 10,
+      "score": 12,
       "rating": "extreme fear",
       "rating_ko": "극단적 공포",
       "history": [
-        [
-          "2026-11-19",
-          10
-        ],
         [
           "2026-11-20",
           12
@@ -1210,6 +1202,10 @@
         [
           "2026-12-18",
           10
+        ],
+        [
+          "2026-12-19",
+          12
         ]
       ]
     }
@@ -1221,20 +1217,20 @@
         "name": "S&P 500",
         "ticker": "SPX",
         "etf_ref": "SPY",
-        "pe": 22.2,
-        "forward_pe": 17.79,
-        "etf_pe": 21.96,
-        "etf_forward_pe": 17.79,
+        "pe": 22.21,
+        "forward_pe": 17.8,
+        "etf_pe": 21.97,
+        "etf_forward_pe": 17.8,
         "pe_52w_ago": 25.18,
         "shiller_cape": null,
         "pbr": null,
-        "div_yield": 1.04,
+        "div_yield": 1.09,
         "earnings_yield": 4.5,
         "forward_earnings_yield": 5.62,
         "erp_forward": 0.64,
         "erp_trailing": -0.48,
         "world_pe": {
-          "current_pe": 22.2,
+          "current_pe": 22.21,
           "mean_1y": 26.29,
           "z_1y": -3.06,
           "band_1y": "Cheap",
@@ -3016,7 +3012,7 @@
             ],
             [
               "2026-12-01",
-              22.2
+              22.21
             ]
           ]
         },
@@ -3190,6 +3186,11 @@
             "2026-12-18",
             22.2,
             17.79
+          ],
+          [
+            "2026-12-19",
+            22.21,
+            17.8
           ]
         ],
         "technicals": {
@@ -3210,21 +3211,21 @@
         "name": "NASDAQ 100",
         "ticker": "NDX",
         "etf_ref": "QQQ",
-        "pe": 25.62,
-        "forward_pe": 18.76,
-        "etf_pe": 24.3,
-        "etf_forward_pe": 18.76,
+        "pe": 25.63,
+        "forward_pe": 18.81,
+        "etf_pe": 24.38,
+        "etf_forward_pe": 18.81,
         "pe_52w_ago": 32.05,
         "div_yield": 0.46,
-        "forward_earnings_yield": 5.33,
-        "erp_forward": 0.35,
+        "forward_earnings_yield": 5.32,
+        "erp_forward": 0.34,
         "world_pe": {
-          "current_pe": 25.62,
+          "current_pe": 25.63,
           "mean_1y": 31.55,
           "z_1y": -3.33,
           "band_1y": "Cheap",
           "mean_5y": 30.4,
-          "z_5y": -1.59,
+          "z_5y": -1.58,
           "band_5y": "Undervalued",
           "history": [
             [
@@ -4985,7 +4986,7 @@
             ],
             [
               "2026-12-01",
-              25.62
+              25.63
             ]
           ]
         },
@@ -5159,6 +5160,11 @@
             "2026-12-18",
             25.62,
             18.76
+          ],
+          [
+            "2026-12-19",
+            25.63,
+            18.81
           ]
         ],
         "technicals": {
@@ -5200,15 +5206,15 @@
       "date": "2026-12-18"
     },
     "hy_spread": {
-      "value": 3.71,
-      "delta": -0.18,
-      "date": "2026-12-17"
+      "value": null,
+      "delta": null,
+      "date": ""
     },
     "dxy": {
-      "value": 106.45,
-      "change": 0.4,
-      "dist_sma200": 5.67,
-      "perf_ytd": 8.36
+      "value": 106.44,
+      "change": 0.39,
+      "dist_sma200": 5.66,
+      "perf_ytd": 8.35
     }
   }
 }
