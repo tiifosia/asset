@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 21:43:25 UTC",
+  "updated_at": "2026-12-25 21:43:37 UTC",
   "sentiment": {
     "cnn": {
       "score": 54.3,
@@ -9,12 +9,8 @@
       "prev_1w": 37.4,
       "prev_1m": 11.0,
       "prev_1y": 58.0,
-      "timestamp": "2026-12-24T21:24:50+00:00",
+      "timestamp": "2026-12-24T23:59:55+00:00",
       "history": [
-        [
-          "2025-12-24",
-          58.0
-        ],
         [
           "2025-12-26",
           54.9
@@ -1087,14 +1083,10 @@
       ]
     },
     "crypto": {
-      "score": 13,
+      "score": 15,
       "rating": "extreme fear",
       "rating_ko": "극단적 공포",
       "history": [
-        [
-          "2026-11-25",
-          13
-        ],
         [
           "2026-11-26",
           11
@@ -1210,6 +1202,10 @@
         [
           "2026-12-24",
           13
+        ],
+        [
+          "2026-12-25",
+          15
         ]
       ]
     }
@@ -1222,16 +1218,16 @@
         "ticker": "SPX",
         "etf_ref": "SPY",
         "pe": 22.6,
-        "forward_pe": 18.23,
-        "etf_pe": 22.48,
-        "etf_forward_pe": 18.23,
+        "forward_pe": 18.19,
+        "etf_pe": 22.45,
+        "etf_forward_pe": 18.19,
         "pe_52w_ago": 25.18,
         "shiller_cape": null,
         "pbr": null,
         "div_yield": 1.07,
         "earnings_yield": 4.42,
-        "forward_earnings_yield": 5.49,
-        "erp_forward": 0.45,
+        "forward_earnings_yield": 5.5,
+        "erp_forward": 0.46,
         "erp_trailing": -0.62,
         "world_pe": {
           "current_pe": 22.6,
@@ -3220,6 +3216,11 @@
             "2026-12-24",
             22.6,
             18.23
+          ],
+          [
+            "2026-12-25",
+            22.6,
+            18.19
           ]
         ],
         "technicals": {
@@ -3241,13 +3242,13 @@
         "ticker": "NDX",
         "etf_ref": "QQQ",
         "pe": 25.74,
-        "forward_pe": 19.54,
-        "etf_pe": 25.38,
-        "etf_forward_pe": 19.54,
+        "forward_pe": 19.43,
+        "etf_pe": 25.31,
+        "etf_forward_pe": 19.43,
         "pe_52w_ago": 32.05,
         "div_yield": 0.51,
-        "forward_earnings_yield": 5.12,
-        "erp_forward": 0.08,
+        "forward_earnings_yield": 5.15,
+        "erp_forward": 0.11,
         "world_pe": {
           "current_pe": 25.74,
           "mean_1y": 31.55,
@@ -5219,6 +5220,11 @@
             "2026-12-24",
             25.74,
             19.54
+          ],
+          [
+            "2026-12-25",
+            25.74,
+            19.43
           ]
         ],
         "technicals": {
@@ -5265,10 +5271,10 @@
       "date": "2026-12-23"
     },
     "dxy": {
-      "value": 106.11,
-      "change": -0.23,
-      "dist_sma200": 5.19,
-      "perf_ytd": 8.02
+      "value": 106.12,
+      "change": -0.22,
+      "dist_sma200": 5.2,
+      "perf_ytd": 8.03
     }
   }
 }
