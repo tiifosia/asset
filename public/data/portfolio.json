@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-25 21:43 UTC",
+  "updated_at": "2026-12-26 21:43 UTC",
   "is_demo": false,
-  "usdkrw": 1334.69,
-  "usdt_krw": 1350.0,
+  "usdkrw": 1335.39,
+  "usdt_krw": 1351.0,
   "providers": {
     "gateio": {
       "status": "connected",
@@ -21,62 +21,62 @@
     }
   },
   "summary": {
-    "total_krw": 10927101,
-    "total_usd": 8171.11,
+    "total_krw": 10906804,
+    "total_usd": 8151.53,
     "ath_krw": 14064713,
     "ath_usd": 10335.4,
     "ath_date": "2026-11-16",
-    "current_drawdown": -22.31,
-    "current_dd_abs": 22.31,
+    "current_drawdown": -22.45,
+    "current_dd_abs": 22.45,
     "max_drawdown": -44.47,
     "max_dd_abs": 44.47,
     "mdd_peak_date": "2026-11-16",
     "mdd_trough_date": "2026-11-23",
-    "daily_change_krw": 84612,
-    "daily_change_usd": 76.61,
-    "daily_change_pct": 0.78,
-    "total_return_pct": -18.6,
+    "daily_change_krw": -20297,
+    "daily_change_usd": -19.58,
+    "daily_change_pct": -0.19,
+    "total_return_pct": -18.75,
     "gateio": {
-      "usdt_krw": 1350.0,
-      "total_usd": 1384.94,
-      "total_krw": 1869674,
-      "wallet_total_usd": 1384.94,
-      "spot_usd": 501.24,
-      "spot_krw": 676677,
+      "usdt_krw": 1351.0,
+      "total_usd": 1366.4,
+      "total_krw": 1846006,
+      "wallet_total_usd": 1366.4,
+      "spot_usd": 493.9,
+      "spot_krw": 667264,
       "futures_usd": 0.0,
       "futures_krw": 0,
       "wallet_futures_usd": 0.0,
       "margin_usd": 0.0,
-      "other_usd": 883.7,
-      "other_krw": 1192997,
+      "other_usd": 872.5,
+      "other_krw": 1178743,
       "earn_merged_in_holdings": true,
       "details_breakdown": {
         "event_contract": 0.01,
-        "finance": 883.7,
-        "spot": 501.24
+        "finance": 872.49,
+        "spot": 493.9
       },
       "unrealized_pnl_usd": 0.0,
       "unrealized_pnl_krw": 0
     },
     "toss": {
-      "total_krw": 8354091,
-      "total_usd": 6259.2,
-      "stocks_krw": 8194942,
-      "stocks_usd": 6139.96,
-      "cash_krw": 159149,
+      "total_krw": 8357462,
+      "total_usd": 6258.44,
+      "stocks_krw": 8198229,
+      "stocks_usd": 6139.2,
+      "cash_krw": 159233,
       "cash_usd": 119.24,
-      "pnl_krw": -2390977,
-      "pnl_usd": -1791.41
+      "pnl_krw": -2391828,
+      "pnl_usd": -1791.11
     },
     "kis": {
       "total_krw": 703336,
-      "total_usd": 526.97,
+      "total_usd": 526.69,
       "stocks_krw": 695485,
-      "stocks_usd": 521.08,
+      "stocks_usd": 520.81,
       "cash_krw": 7851,
       "cash_usd": 5.88,
       "pnl_krw": 18180,
-      "pnl_usd": 13.62
+      "pnl_usd": 13.61
     }
   },
   "holdings": {
@@ -86,10 +86,10 @@
         "category": "현물",
         "symbol": "BTC",
         "name": "BTC",
-        "quantity": 0.02769767,
-        "price_usd": 49817.4,
-        "value_usd": 1383.26,
-        "value_krw": 1867406,
+        "quantity": 0.02769098,
+        "price_usd": 49204.3,
+        "value_usd": 1364.62,
+        "value_krw": 1843597,
         "pnl_usd": null,
         "pnl_pct": null
       },
@@ -98,10 +98,10 @@
         "category": "현물",
         "symbol": "GT",
         "name": "GT (Spot)",
-        "quantity": 0.26621958,
-        "price_usd": 6.31,
-        "value_usd": 1.68,
-        "value_krw": 2268,
+        "quantity": 0.28767111,
+        "price_usd": 6.2,
+        "value_usd": 1.78,
+        "value_krw": 2410,
         "pnl_usd": null,
         "pnl_pct": null
       }
@@ -116,9 +116,9 @@
         "quantity": 33.934766,
         "price_native": 98.7,
         "avg_price_native": 137.39,
-        "value_krw": 4470359,
+        "value_krw": 4472704,
         "value_usd": 3349.36,
-        "pnl_krw": -1752355,
+        "pnl_krw": -1753275,
         "pnl_usd": -1312.93,
         "pnl_pct": -28.16
       },
@@ -132,9 +132,9 @@
         "price_native": 5855.0,
         "avg_price_native": 8192.02,
         "value_krw": 1926295,
-        "value_usd": 1443.25,
+        "value_usd": 1442.5,
         "pnl_krw": -768879,
-        "pnl_usd": -576.07,
+        "pnl_usd": -575.77,
         "pnl_pct": -28.52
       },
       {
@@ -146,9 +146,9 @@
         "quantity": 12.775711,
         "price_native": 54.49,
         "avg_price_native": 46.75,
-        "value_krw": 929142,
+        "value_krw": 929630,
         "value_usd": 696.15,
-        "pnl_krw": 131941,
+        "pnl_krw": 132011,
         "pnl_usd": 98.86,
         "pnl_pct": 16.55
       },
@@ -161,9 +161,9 @@
         "quantity": 5.598317,
         "price_native": 116.32,
         "avg_price_native": 116.55,
-        "value_krw": 869145,
+        "value_krw": 869601,
         "value_usd": 651.2,
-        "pnl_krw": -1684,
+        "pnl_krw": -1685,
         "pnl_usd": -1.26,
         "pnl_pct": -0.19
       },
@@ -174,8 +174,8 @@
         "name": "외화(USD) 예수금",
         "currency": "USD",
         "quantity": 119.24,
-        "price_native": 1334.69,
-        "value_krw": 159148,
+        "price_native": 1335.39,
+        "value_krw": 159232,
         "value_usd": 119.24,
         "pnl_krw": null,
         "pnl_usd": null,
@@ -207,9 +207,9 @@
         "price_native": 22435.0,
         "avg_price_native": 21848.55,
         "value_krw": 695485,
-        "value_usd": 521.08,
+        "value_usd": 520.81,
         "pnl_krw": 18180,
-        "pnl_usd": 13.62,
+        "pnl_usd": 13.61,
         "pnl_pct": 2.68
       },
       {
@@ -858,6 +858,21 @@
       "kis_usd": 526.97,
       "usdkrw": 1334.69,
       "usdt_krw": 1350.0
+    },
+    {
+      "date": "2026-12-27",
+      "total_krw": 10906804,
+      "total_usd": 8151.53,
+      "gate_krw": 1846006,
+      "gate_usd": 1366.4,
+      "gate_spot_usd": 493.9,
+      "gate_futures_usd": 0.0,
+      "toss_krw": 8357462,
+      "toss_usd": 6258.44,
+      "kis_krw": 703336,
+      "kis_usd": 526.69,
+      "usdkrw": 1335.39,
+      "usdt_krw": 1351.0
     }
   ]
 }
