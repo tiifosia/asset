@@ -11,9 +11,15 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 PORTFOLIO_PATH = Path("public/data/portfolio.json")
+US_INDEX_SPECS = (
+    ("S&P 500", Path("public/data/history/SP500.json")),
+    ("나스닥 100", Path("public/data/history/NASDAQ100.json")),
+)
 KST = timezone(timedelta(hours=9))
+NY_TZ = ZoneInfo("America/New_York")
 PROVIDER_LABELS = {
     "toss": "토스증권",
     "gateio": "Gate.io",
@@ -47,6 +53,57 @@ def fmt_krw_signed(val: float | int | None) -> str:
     num = int(round(val))
     sign = "+" if num >= 0 else "-"
     return f"{sign}₩{abs(num):,}"
+
+
+def get_target_us_session_date(now_utc: datetime | None = None) -> str:
+    """Return the NY date of the most recent completed US regular session window."""
+    ref = now_utc or datetime.now(timezone.utc)
+    now_ny = ref.astimezone(NY_TZ)
+    session_date = now_ny.date() if now_ny.hour >= 16 else (now_ny.date() - timedelta(days=1))
+    return session_date.strftime("%Y-%m-%d")
+
+
+def load_us_index_snapshot(history_path: Path, target_date: str) -> tuple[float, float, float] | None:
+    """Load (close, point_diff, pct_diff) from index daily history only if it closed on target_date."""
+    if not history_path.is_file():
+        return None
+    try:
+        payload = json.loads(history_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    daily = payload.get("daily")
+    if not isinstance(daily, list) or len(daily) < 2:
+        return None
+    last_row, prev_row = daily[-1], daily[-2]
+    if not (isinstance(last_row, list) and isinstance(prev_row, list) and len(last_row) >= 5 and len(prev_row) >= 5):
+        return None
+    if str(last_row[0]) != target_date:
+        return None
+    close = float(last_row[4])
+    prev_close = float(prev_row[4])
+    if prev_close <= 0:
+        return None
+    diff = close - prev_close
+    pct = (diff / prev_close) * 100.0
+    return close, diff, pct
+
+
+def build_us_market_section(now_utc: datetime | None = None) -> str | None:
+    """Format S&P 500 and NASDAQ 100 closing summary when the target US session was a trading day."""
+    target_date = get_target_us_session_date(now_utc)
+    lines: list[str] = []
+    for label, path in US_INDEX_SPECS:
+        snap = load_us_index_snapshot(path, target_date)
+        if snap is None:
+            continue
+        close, diff, pct = snap
+        badge = "🔴" if diff > 0 else ("🔵" if diff < 0 else "⚪")
+        lines.append(f"{badge} {html.escape(label)}   <code>{close:,.2f}({diff:+,.2f}) {pct:+.2f}%</code>")
+    if not lines:
+        return None
+    short_date = f"{target_date[5:7]}.{target_date[8:10]}"
+    header = f"🇺🇸 <b>미국 증시</b> <i>({html.escape(short_date)} 마감)</i>"
+    return "<blockquote>" + "\n".join([header, *lines]) + "</blockquote>"
 
 
 def build_message() -> tuple[str, bool]:
@@ -114,6 +171,10 @@ def build_message() -> tuple[str, bool]:
             for krw, label, usd in acct_rows:
                 acct_lines.append(f"• {html.escape(label)}   <code>₩{krw:,}</code>  <i>(${usd:,.2f})</i>")
             sections.append("<blockquote>" + "\n".join(acct_lines) + "</blockquote>")
+
+    us_market_block = build_us_market_section()
+    if us_market_block:
+        sections.append(us_market_block)
 
     if has_error:
         err_lines = ["⚠️ <b>확인 필요</b>"]
